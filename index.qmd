@@ -1,0 +1,57 @@
+---
+title: "Quarto Shiny (Python) — images/ folder reprex"
+format:
+  dashboard:
+    logo: images/logo.png
+server: shiny
+jupyter: python3
+---
+
+## Row
+
+### Card
+
+This dashboard demonstrates that files placed in the `images/` folder next to
+`index.qmd` — the folder Quarto documents as the special convention for
+serving static image assets to a Shiny-for-Python app
+(<https://quarto.org/docs/interactive/shiny/resources.html>) — are not
+reliably served once deployed (e.g. to Posit Connect / Posit Connect Cloud),
+even though they work under `quarto preview` locally.
+
+There is exactly one file at `images/logo.png`, referenced three ways below.
+On a working setup, all three images should render identically. When this
+breaks, the broken ones show as broken-image icons and the browser devtools
+Network tab / server log will show 404s for `images/logo.png`.
+
+## Row {height=70%}
+
+:::{.card}
+
+1. Dashboard `logo:` (literal, YAML-level)
+
+Set via `format.dashboard.logo: images/logo.png` in the YAML header — this is
+the navbar logo, visible in the top-left of this page's header.
+:::
+
+:::{.card}
+
+Literal markdown image reference
+
+```{.markdown}
+![](images/logo.png)
+```
+
+![](images/logo.png)
+:::
+
+:::{.card}
+
+3. Dynamically-constructed Shiny `ui.img` src
+
+```{python}
+from shiny.express import ui
+
+filename = "logo.png"  # constructed at runtime, not a literal string Quarto can statically discover
+ui.tags.img(src=f"images/{filename}", style="width: 64px; height: 64px;")
+```
+:::

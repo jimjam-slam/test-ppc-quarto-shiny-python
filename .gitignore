@@ -1,0 +1,7 @@
+index.html
+index_files
+app.py
+index.quarto_ipynb
+.quarto
+.venv
+__pycache__
