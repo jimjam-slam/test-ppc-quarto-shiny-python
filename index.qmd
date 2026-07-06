@@ -2,7 +2,11 @@
 title: "Quarto Shiny (Python) — images/ folder reprex"
 format:
   dashboard:
+    resources:
+      - "images/*.png"
     logo: images/logo.png
+    resource-path:
+      - "images/*.png"
 server: shiny
 jupyter: python3
 ---
